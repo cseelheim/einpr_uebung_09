@@ -42,5 +42,4 @@ public class H1_main {
 
 		System.out.println(prioListeAsString);
 	}
-
 }

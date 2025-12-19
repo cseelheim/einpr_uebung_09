@@ -3,7 +3,7 @@ package h2;
 import java.util.ArrayList;
 
 public class Bus {
-	private ArrayList<Passenger> passengers;
+	public ArrayList<Passenger> passengers;
 
 	public Bus() {
 		this.passengers = new ArrayList<Passenger>();
@@ -14,21 +14,24 @@ public class Bus {
 	}
 
 	private void exitBus() {
-		for (int i = 0; i < passengers.size(); i++) {
-			Passenger p = passengers.get(i);
-			if (p.planned == p.visisted)
-				passengers.remove(i);
+		ArrayList<Passenger> passengersToExit = new ArrayList<Passenger>();
+
+		for (Passenger p : passengers) {
+			if (p.planned == p.visited)
+				passengersToExit.add(p);
 		}
+
+		passengers.removeAll(passengersToExit);
 	}
 
 	public void nextStop(Passenger[] boarding) {
-		for (int i = 0; i < passengers.size(); i++) {
-			passengers.get(i).visisted += 1;
+		for (Passenger p : passengers) {
+			p.visited += 1;
 		}
 		exitBus();
 
-		for (int i = 0; i < boarding.length; i++) {
-			enterBus(boarding[i]);
+		for (Passenger p : boarding) {
+			enterBus(p);
 		}
 	}
 
@@ -40,28 +43,28 @@ public class Bus {
 	public ArrayList<Passenger> findPassengersWithoutTickets() {
 		ArrayList<Passenger> passengersWithoutTickets = new ArrayList<Passenger>();
 
-		for (int i = 0; i < passengers.size(); i++) {
-			Passenger p = passengers.get(i);
+		for (Passenger p : passengers) {
 			if (p.ticket == false) {
 				passengersWithoutTickets.add(p);
-				passengers.remove(i);
 			}
 		}
+		passengers.removeAll(passengersWithoutTickets);
 
 		return passengersWithoutTickets;
 	}
 
 	public void transferPassengers(Bus otherBus, String[] passengerNames) {
-		for (int i = 0; i < passengers.size(); i++) {
-			Passenger p = passengers.get(i);
+		ArrayList<Passenger> passengersToTransfer = new ArrayList<Passenger>();
 
-			for (int j = 0; j < passengerNames.length; j++) {
-				if (passengerNames[j] == p.name) {
-					passengers.remove(i);
+		for (String passengerName : passengerNames) {
+			for (Passenger p : passengers) {
+				if (passengerName == p.name) {
+					passengersToTransfer.add(p);
 					otherBus.enterBus(p);
 				}
 			}
-
 		}
+
+		passengers.removeAll(passengersToTransfer);
 	}
 }
